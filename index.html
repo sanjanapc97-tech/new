@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Envelope Surprise Link</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fff3f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .card { width: 320px; text-align: center; }
+
+    .envelope {
+      width: 100%; height: 220px; position: relative;
+      background: #ff7aa2; border-radius: 12px;
+      overflow: hidden; cursor: pointer;
+    }
+
+    .flap {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 55%;
+      background: #ff5c8a;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.9s ease;
+      z-index: 5;
+    }
+
+    .flap.open { transform: rotateX(180deg); z-index: 1; }
+
+    .content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      opacity: 0; transform: translateY(40px);
+      transition: all 0.9s ease;
+      z-index: 3; pointer-events: none;
+    }
+
+    .content.show {
+      opacity: 1; transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .open-btn {
+      padding: 12px 22px;
+      border: none; border-radius: 25px;
+      font-size: 15px; cursor: pointer;
+      background: #b3005e; color: #fff;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .hint { margin-top: 12px; font-size: 14px; color: #b3005e; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="envelope" id="envelope">
+      <div class="flap" id="flap"></div>
+
+      <!-- CONTENT INSIDE ENVELOPE -->
+      <div class="content" id="content">
+        <button class="open-btn" id="openBtn">Open Surprise 🎉</button>
+      </div>
+    </div>
+    <div class="hint" id="hint">Tap the envelope 💌</div>
+  </div>
+
+  <script>
+    const surpriseLink = "https://sanjanapc97-tech.github.io/Birthday-wishes/";
+
+    const envelope = document.getElementById('envelope');
+    const flap = document.getElementById('flap');
+    const content = document.getElementById('content');
+    const hint = document.getElementById('hint');
+    const openBtn = document.getElementById('openBtn');
+
+    let opened = false;
+
+    envelope.addEventListener('click', () => {
+      if (!opened) {
+        flap.classList.add('open');
+        content.classList.add('show');
+        hint.innerText = 'Tap the button to open 💕';
+        opened = true;
+      }
+    });
+
+    openBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.open(surpriseLink, '_blank');
+    });
+  </script>
+
+</body>
+</html>
